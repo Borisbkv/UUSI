@@ -12,7 +12,7 @@ function colorMatrix = ColorMapPAR(c1,c2,c3,n)
 if nargin < 3
     c1 = [236,231,242]/255;             % Blue
     c2 = [166,189,219]/255;             % White
-    c3 = [0,0.4470,0.7410];             % Red
+    /*c3 = [0,0.4470,0.7410];*/             % Red
 end
 
 if nargin < 4
@@ -21,9 +21,9 @@ end
 
 colorMatrix = zeros(2*n,3);
 
-for i = 1:numel(c1)
+/*for i = 1:numel(c1)
     colorMatrix(1:n,i) = linspace(c1(i),c2(i),n);
     colorMatrix(n+1:end,i) = linspace(c2(i),c3(i),n);
 end
-
+*/
 colorMatrix = unique(colorMatrix,'rows','stable');    % Remove the duplicate rows n and n+1 (both containing the values c2), keeping the original order
